@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+      crossorigin="anonymous"
+    />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/index.css">
+    
+    <title>Restaurant</title>
+  </head>
+  <body>
+    <!-- navbar -->
+    <nav class="navbar navbar-expand-lg bg-dark sticky-top">
+      <div class="container">
+        <a class="navbar-brand text-main fs-3 fw-bolder" href="#home">Restaurant</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active text-white fs-5" aria-current="page" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white fs-5" href="#about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white fs-5" href="#category">Category</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white fs-5" href="#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero pt-4">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-md-6">
+            <div class="hero-content">
+              <h1 class="fw-bold">Enjoy Our Delicious Meal</h1>
+              <p>
+                Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit.
+                Aliqu diam amet diam et eos. Clita erat ipsum et lorem et sit,
+                sed stet lorem sit clita duo justo magna dolore erat amet
+              </p>
+              <button class="btn btn-warning" onclick="bookNow()">Book Now</button>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="hero-img">
+              <img class="img-fluid" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&h=400&fit=crop" alt="Delicious Food" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-md-6">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&h=400&fit=crop" alt="Restaurant Interior" class="img-fluid rounded shadow">
+          </div>
+          <div class="col-md-6">
+            <h2 class="section-title text-start mb-4">About Our Restaurant</h2>
+            <p class="mb-4">
+              Welcome to our culinary haven where passion meets flavor! For over 20 years, we've been serving 
+              authentic dishes crafted with love and the finest ingredients. Our chefs combine traditional 
+              recipes with modern techniques to create unforgettable dining experiences.
+            </p>
+            <p class="mb-4">
+              From farm-to-table freshness to innovative cooking methods, we ensure every dish tells a story 
+              of quality, taste, and dedication. Join us for a memorable culinary journey that celebrates 
+              the art of fine dining.
+            </p>
+            <div class="row text-center">
+              <div class="col-4">
+                <h3 class="text-main fw-bold">20+</h3>
+                <p>Years Experience</p>
+              </div>
+              <div class="col-4">
+                <h3 class="text-main fw-bold">50+</h3>
+                <p>Master Chefs</p>
+              </div>
+              <div class="col-4">
+                <h3 class="text-main fw-bold">1000+</h3>
+                <p>Happy Customers</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Section -->
+    <section id="category" class="py-5">
+      <div class="container">
+        <h2 class="section-title">Our Food Categories</h2>
+        
+        <!-- Search Bar -->
+        <div class="row mb-4">
+          <div class="col-md-6 mx-auto">
+            <div class="search-container">
+              <div class="input-group">
+                <input type="text" id="searchInput" class="form-control form-control-lg" placeholder="Search for recipes (e.g., pizza, pasta, chicken...)">
+                <button class="btn btn-warning" type="button" onclick="searchRecipes()">
+                  <i class="fas fa-search"></i> Search
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Tags -->
+        <div class="row mb-5">
+          <div class="col-12">
+            <h4 class="text-center mb-4 text-main">Popular Categories</h4>
+            <div class="d-flex flex-wrap justify-content-center gap-3 mb-4" id="categoryTags">
+              <button class="category-tag active" data-category="pizza" onclick="selectCategory(this, 'pizza')">
+                🍕 Pizza
+              </button>
+              <button class="category-tag" data-category="pasta" onclick="selectCategory(this, 'pasta')">
+                🍝 Pasta
+              </button>
+              <button class="category-tag" data-category="burger" onclick="selectCategory(this, 'burger')">
+                🍔 Burgers
+              </button>
+              <button class="category-tag" data-category="chicken" onclick="selectCategory(this, 'chicken')">
+                🍗 Chicken
+              </button>
+              <button class="category-tag" data-category="dessert" onclick="selectCategory(this, 'dessert')">
+                🧁 Desserts
+              </button>
+              <button class="category-tag" data-category="salad" onclick="selectCategory(this, 'salad')">
+                🥗 Salads
+              </button>
+              <button class="category-tag" data-category="soup" onclick="selectCategory(this, 'soup')">
+                🍜 Soups
+              </button>
+              <button class="category-tag" data-category="seafood" onclick="selectCategory(this, 'seafood')">
+                🦐 Seafood
+              </button>
+              <button class="category-tag" data-category="bread" onclick="selectCategory(this, 'bread')">
+                🍞 Bread
+              </button>
+              <button class="category-tag" data-category="breakfast" onclick="selectCategory(this, 'breakfast')">
+                🥞 Breakfast
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selected Category Display -->
+        <div class="row mb-4" id="selectedCategoryDisplay" style="display: none;">
+          <div class="col-12 text-center">
+            <div class="selected-category-info">
+              <h4 class="text-main mb-2">
+                <span id="selectedCategoryIcon">🍕</span>
+                <span id="selectedCategoryName">Pizza</span> Recipes
+              </h4>
+              <p class="text-muted" id="selectedCategoryDesc">Delicious Italian pizzas with fresh toppings</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="loading" id="loading">
+          <div class="spinner-border" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+          <p class="mt-3">Loading delicious recipes...</p>
+        </div>
+
+        <!-- Recipes Container -->
+        <div id="recipesContainer">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="text-main mb-0">Recipe Results</h3>
+            <div>
+              <span class="badge bg-warning text-dark me-2" id="resultsCount">0 recipes found</span>
+              <button class="btn btn-outline-warning btn-sm" onclick="hideRecipes()">
+                <i class="fas fa-times"></i> Close
+              </button>
+            </div>
+          </div>
+          <div id="recipesRow" class="row"></div>
+          
+          <!-- Load More Button -->
+          <div class="text-center mt-4" id="loadMoreContainer" style="display: none;">
+            <button class="btn btn-warning" onclick="loadMoreRecipes()">
+              <i class="fas fa-plus"></i> Load More Recipes
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <h2 class="section-title text-white">Contact Us</h2>
+        
+        <div class="row g-4 mb-5">
+          <div class="col-md-4">
+            <div class="contact-card">
+              <i class="fas fa-map-marker-alt"></i>
+              <h5 class="fw-bold">Location</h5>
+              <p>123 Restaurant Street<br>Food City, FC 12345</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="contact-card">
+              <i class="fas fa-phone"></i>
+              <h5 class="fw-bold">Call Us</h5>
+              <p>+1 234 567 8900<br>+1 234 567 8901</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="contact-card">
+              <i class="fas fa-envelope"></i>
+              <h5 class="fw-bold">Email Us</h5>
+              <p>info@restaurant.com<br>booking@restaurant.com</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-8 mx-auto">
+            <div class="contact-card">
+              <h4 class="mb-4 text-main">Send us a Message</h4>
+              <form id="contactForm">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <input type="text" class="form-control" placeholder="Your Name" required>
+                  </div>
+                  <div class="col-md-6">
+                    <input type="email" class="form-control" placeholder="Your Email" required>
+                  </div>
+                  <div class="col-12">
+                    <input type="text" class="form-control" placeholder="Subject" required>
+                  </div>
+                  <div class="col-12">
+                    <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+                  </div>
+                  <div class="col-12 text-center">
+                    <button type="submit" class="btn btn-warning">Send Message</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-3">
+            <h5 class="text-main mb-3">Restaurant</h5>
+            <p>Experience the finest dining with our carefully crafted dishes and exceptional service.</p>
+            <div class="social-links">
+              <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <h5 class="text-main mb-3">Quick Links</h5>
+            <ul class="list-unstyled">
+              <li><a href="#home" class="text-white-50 text-decoration-none">Home</a></li>
+              <li><a href="#about" class="text-white-50 text-decoration-none">About</a></li>
+              <li><a href="#category" class="text-white-50 text-decoration-none">Menu</a></li>
+              <li><a href="#contact" class="text-white-50 text-decoration-none">Contact</a></li>
+            </ul>
+          </div>
+          <div class="col-md-3">
+            <h5 class="text-main mb-3">Services</h5>
+            <ul class="list-unstyled">
+              <li><span class="text-white-50">Dine In</span></li>
+              <li><span class="text-white-50">Take Away</span></li>
+              <li><span class="text-white-50">Delivery</span></li>
+              <li><span class="text-white-50">Catering</span></li>
+            </ul>
+          </div>
+          <div class="col-md-3">
+            <h5 class="text-main mb-3">Opening Hours</h5>
+            <ul class="list-unstyled">
+              <li class="text-white-50">Monday - Friday: 11AM - 10PM</li>
+              <li class="text-white-50">Saturday: 10AM - 11PM</li>
+              <li class="text-white-50">Sunday: 12PM - 9PM</li>
+            </ul>
+          </div>
+        </div>
+        <hr class="my-4 text-white-50">
+        <div class="text-center">
+          <p class="mb-0 text-white-50">&copy; 2024 Restaurant. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Recipe Modal -->
+    <div class="modal fade" id="recipeModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="recipeModalTitle">Recipe Details</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body" id="recipeModalBody">
+            <!-- Recipe details will be loaded here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+      integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+      crossorigin="anonymous"
+    ></script>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+      integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+      crossorigin="anonymous"
+    ></script>
+
+    <script src="js/index.js"></script>
+  </body>
+</html>
